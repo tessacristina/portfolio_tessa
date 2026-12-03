@@ -323,6 +323,26 @@ h3 {
     object-fit: contain;
 }
 
+.project-gallery__frame--portrait {
+    width: min(100%, 32svh);
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+}
+
+.project-gallery__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Video-Rahmen behalten dasselbe 4:3-Format und dieselbe Breite wie die Bildrahmen. */
+.project-gallery__frame--video {
+    display: block;
+    overflow: hidden;
+    background: transparent;
+}
+
 /* Bilder bestimmen ihr Rahmenformat selbst; Platzhalter behalten 4:3. */
 .project-gallery__frame:has(img) {
     display: block;
@@ -331,10 +351,27 @@ h3 {
     background: transparent;
 }
 
+.project-gallery__frame--portrait:has(img) {
+    display: block;
+    height: auto;
+    aspect-ratio: 2 / 3;
+}
+
+/* Das Plakat füllt den Rahmen; der leichte Zoom schneidet den weissen Rand ab. */
+.project-gallery__frame--portrait img {
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.05);
+}
+
 .project-gallery__item.is-active .project-gallery__frame {
     width: min(100%, 40rem);
     transform: scale(1.12);
     opacity: 1;
+}
+
+.project-gallery__item.is-active .project-gallery__frame--portrait {
+    width: min(100%, 32svh);
 }
 
 /* Die schmalere Breite gleicht die Bildhöhe nach der Drehung aus. */

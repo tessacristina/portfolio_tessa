@@ -1,5 +1,12 @@
 // Die Bildkarte in der Bildschirmmitte bestimmt die angezeigte Projektphase.
 document.querySelectorAll(".project-detail").forEach((detail) => {
+    // Die Videos laufen etwas langsamer, damit die Animation länger sichtbar bleibt.
+    detail.querySelectorAll("video[data-playback-rate]").forEach((video) => {
+        const rate = Number(video.dataset.playbackRate);
+        video.defaultPlaybackRate = rate;
+        video.playbackRate = rate;
+    });
+
     const gallery = detail.querySelector(".project-gallery");
     const stageText = detail.querySelector("[data-active-stage]");
     const items = gallery.querySelectorAll(".project-gallery__item");
