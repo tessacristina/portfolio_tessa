@@ -34,3 +34,4 @@ document.querySelectorAll(".project-detail").forEach((detail) => {
 
     items.forEach((item) => observer.observe(item));
 });
+
