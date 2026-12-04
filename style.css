@@ -165,10 +165,16 @@ h3 {
 }
 
 .image-field {
-    flex: 0 0 min(12vh, 12vw, 120px);
+    flex: 0 0 min(15vh, 15vw, 8.75rem);
+    display: grid;
+    place-items: center;
     aspect-ratio: 3543 / 2279;
     background: #000;
     overflow: hidden;
+}
+
+.image-field--grau {
+    background: #999;
 }
 
 .overview-image {
@@ -176,7 +182,50 @@ h3 {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: grayscale(100%);
+    filter: none;
+}
+
+.overview-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: rotate(-4deg) scale(1.08);
+}
+
+.overview-video--landscape {
+    position: relative;
+    top: -0.5rem;
+    width: 64%;
+    height: auto;
+    margin: auto;
+    object-fit: contain;
+    transform: rotate(90deg) scale(2);
+}
+
+.overview-video--rotated {
+    position: relative;
+    top: -2rem;
+    transform: rotate(90deg) scale(1.5);
+}
+
+.overview-image--ganz {
+    object-fit: contain;
+    transform: scale(1.05);
+}
+
+.overview-image--zoom {
+    transform: scale(1.1);
+}
+
+.overview-image--center {
+    object-position: center;
+}
+
+.overview-image--corner {
+    position: relative;
+    top: -0.5rem;
+    transform: scale(1.2);
 }
 
 .project-page {
@@ -304,9 +353,13 @@ h3 {
     scroll-snap-align: center;
 }
 
+.project-gallery__item:has(.project-gallery__placeholder) {
+    display: none;
+}
+
 .project-gallery__frame {
     display: grid;
-    width: min(100%, 34rem);
+    width: min(100%, 40rem);
     aspect-ratio: 4 / 3;
     place-items: center;
     background: var(--farbe-platzhalter);
@@ -324,7 +377,7 @@ h3 {
 }
 
 .project-gallery__frame--portrait {
-    width: min(100%, 32svh);
+    width: min(100%, 40rem, 50svh);
     aspect-ratio: 2 / 3;
     overflow: hidden;
 }
@@ -365,13 +418,14 @@ h3 {
 }
 
 .project-gallery__item.is-active .project-gallery__frame {
-    width: min(100%, 40rem);
+    width: min(100%, 48rem);
     transform: scale(1.12);
     opacity: 1;
 }
 
 .project-gallery__item.is-active .project-gallery__frame--portrait {
-    width: min(100%, 32svh);
+    width: min(100%, 40rem, 50svh);
+    transform: scale(1);
 }
 
 /* Die schmalere Breite gleicht die Bildhöhe nach der Drehung aus. */
@@ -381,10 +435,6 @@ h3 {
 
 .project-page--prepress .project-gallery__frame img {
     transform: scale(1.08);
-}
-
-.project-page--prepress .project-detail__stage {
-    display: none;
 }
 
 .project-page--prepress .project-gallery__frame--rotated {
@@ -439,7 +489,7 @@ h3 {
 
 @media (min-width: 64rem) {
     .about-page {
-        grid-template-columns: minmax(0, 1fr) minmax(18rem, 40rem) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) minmax(18rem, 48rem) minmax(0, 1fr);
         column-gap: var(--abstand-spalten);
         padding-inline: 4vw;
     }
@@ -509,10 +559,10 @@ h3 {
     }
 
     .project-detail {
-        grid-template-columns: minmax(0, 1fr) minmax(18rem, 40rem) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) minmax(18rem, 48rem) minmax(0, 1fr);
         grid-template-rows: auto auto;
         column-gap: var(--abstand-spalten);
-        padding: 1.25rem 4vw;
+        padding: 1.25rem 1vw;
     }
 
     .project-detail__intro {
