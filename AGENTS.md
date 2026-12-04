@@ -90,6 +90,12 @@ Dateinamen: Kleinbuchstaben, Bindestriche, keine Leerzeichen, keine Umlaute.
 - Header, Navigation und Footer stehen in jeder HTML-Datei als Kopie. Ändert sich einer davon, zieh die Änderung auf allen Seiten nach und sag das ausdrücklich.
 - Bilder: immer `alt`, `width` und `height`. `loading="lazy"` für alle Bilder ausser dem ersten sichtbaren. `srcset` einsetzen und erklären, wenn ein Bild in sehr unterschiedlichen Grössen erscheint.
 
+### Cache-Versionierung
+
+- Lokale Bilder, Videos, CSS- und JavaScript-Dateien erhalten in jedem Verweis einen Versionsparameter, zum Beispiel `bild.jpg?v=1`.
+- Ändert sich eine dieser Dateien, wird die Versionsnummer in allen Verweisen auf diese Datei erhöht. So lädt der Browser die neue Datei statt einer zwischengespeicherten Version.
+- Bei neuen Verweisen die aktuelle Versionsnummer der jeweiligen Datei verwenden. Externe Dateien werden von dieser Regel nicht erfasst.
+
 ## CSS
 
 ### Klassennamen (vereinfachtes BEM)
